@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { urlSupabase } from "./config";
 
 let cliente: SupabaseClient | null = null;
 
@@ -7,8 +8,8 @@ let cliente: SupabaseClient | null = null;
 export function db() {
   if (!cliente) {
     cliente = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      urlSupabase(),
+      (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim(),
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
   }
